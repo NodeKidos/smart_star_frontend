@@ -171,7 +171,10 @@ export default function GalleryPage() {
                                                 style={{ animationDelay: `${index * 60}ms` }}
                                                 onClick={() => openLightbox(item, 0)}
                                             >
-                                                <div className={styles.imageArea}>
+                                                <div
+                                                    className={styles.imageArea}
+                                                    onContextMenu={(e) => e.preventDefault()}
+                                                >
                                                     {coverUrl ? (
                                                         isVideoUrl(coverUrl) ? (
                                                             <div className={styles.videoWrapper}>
@@ -189,8 +192,18 @@ export default function GalleryPage() {
                                                                 </div>
                                                             </div>
                                                         ) : (
-                                                            /* eslint-disable-next-line @next/next/no-img-element */
-                                                            <img src={getImageUrl(coverUrl)} alt={item.title} loading="lazy" />
+                                                            <>
+                                                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                                                <img
+                                                                    src={getImageUrl(coverUrl)}
+                                                                    alt={item.title}
+                                                                    loading="lazy"
+                                                                    draggable={false}
+                                                                    onContextMenu={(e) => e.preventDefault()}
+                                                                    className={styles.protectedMedia}
+                                                                />
+                                                                <div className={styles.imageShield} />
+                                                            </>
                                                         )
                                                     ) : (
                                                         <div className={styles.noImagePlaceholder}>
@@ -244,7 +257,10 @@ export default function GalleryPage() {
                             </button>
                             
                             <div className={styles.lightboxContent} onClick={(e) => e.stopPropagation()}>
-                                <div className={styles.mediaContainer}>
+                                <div
+                                    className={styles.mediaContainer}
+                                    onContextMenu={(e) => e.preventDefault()}
+                                >
                                     {albumImages.length > 1 && (
                                         <button className={`${styles.navBtn} ${styles.prevBtn}`} onClick={prevMedia} aria-label="Previous media">
                                             <ChevronLeft size={36} />
@@ -255,16 +271,26 @@ export default function GalleryPage() {
                                         <video
                                             src={getImageUrl(activeUrl)}
                                             controls
+                                            controlsList="nodownload"
                                             autoPlay
+                                            onContextMenu={(e) => e.preventDefault()}
                                             className={styles.lightboxVideo}
                                         />
                                     ) : (
-                                        /* eslint-disable-next-line @next/next/no-img-element */
-                                        <img
-                                            src={getImageUrl(activeUrl)}
-                                            alt={activeAlbum.title}
-                                            className={styles.lightboxImg}
-                                        />
+                                        <>
+                                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                                            <img
+                                                src={getImageUrl(activeUrl)}
+                                                alt={activeAlbum.title}
+                                                draggable={false}
+                                                onContextMenu={(e) => e.preventDefault()}
+                                                className={`${styles.lightboxImg} ${styles.protectedMedia}`}
+                                            />
+                                            <div
+                                                className={styles.imageShield}
+                                                onContextMenu={(e) => e.preventDefault()}
+                                            />
+                                        </>
                                     )}
 
                                     {albumImages.length > 1 && (

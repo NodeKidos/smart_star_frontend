@@ -27,6 +27,8 @@ export default function AdminGalleryPage() {
     const [uploading, setUploading] = useState(false);
     const [eventDate, setEventDate] = useState(new Date().toISOString().split('T')[0]);
     const [dragActive, setDragActive] = useState(false);
+    const [applyWatermark, setApplyWatermark] = useState(false);
+    const [watermarkText, setWatermarkText] = useState('Smart Star Competition');
 
     // For editing: track which images to keep/remove
     const [editingImages, setEditingImages] = useState<string[]>([]);
@@ -71,6 +73,8 @@ export default function AdminGalleryPage() {
         setIsAdding(false);
         setEditingId(null);
         setEditingImages([]);
+        setApplyWatermark(false);
+        setWatermarkText('Smart Star Competition');
     };
 
     const handleDrag = (e: React.DragEvent) => {
@@ -114,6 +118,10 @@ export default function AdminGalleryPage() {
                 formData.append('eventDate', eventDate);
                 formData.append('imageUrls', JSON.stringify(editingImages));
                 formData.append('examCenter', category === 'Exams' ? examCenter : '');
+                formData.append('applyWatermark', String(applyWatermark));
+                if (applyWatermark) {
+                    formData.append('watermarkText', watermarkText);
+                }
                 selectedFiles.forEach(file => {
                     formData.append('files', file);
                 });
@@ -125,6 +133,10 @@ export default function AdminGalleryPage() {
                 formData.append('category', category);
                 formData.append('date', eventDate);
                 formData.append('examCenter', category === 'Exams' ? examCenter : '');
+                formData.append('applyWatermark', String(applyWatermark));
+                if (applyWatermark) {
+                    formData.append('watermarkText', watermarkText);
+                }
                 selectedFiles.forEach(file => {
                     formData.append('files', file);
                 });
@@ -242,6 +254,32 @@ export default function AdminGalleryPage() {
                                 <button type="submit" className={styles.submitBtn} disabled={uploading}>
                                     {uploading ? 'Processing...' : (editingId ? 'Save Changes' : 'Upload Batch')}
                                 </button>
+                            </div>
+
+                            <div className={styles.watermarkOptions}>
+                                <label className={styles.checkboxLabel}>
+                                    <input
+                                        type="checkbox"
+                                        checked={applyWatermark}
+                                        onChange={(e) => setApplyWatermark(e.target.checked)}
+                                    />
+                                    <span>Apply Watermark &amp; Compress Photos (Low Quality)</span>
+                                </label>
+                                <p className={styles.watermarkHint}>
+                                    Resizes uploaded images to max 1000px, lowers JPEG quality, and embeds a diagonal watermark across the image. Videos are uploaded unchanged.
+                                </p>
+                                {applyWatermark && (
+                                    <div className={styles.watermarkTextRow}>
+                                        <label htmlFor="watermark-text">Watermark Text</label>
+                                        <input
+                                            id="watermark-text"
+                                            type="text"
+                                            value={watermarkText}
+                                            onChange={(e) => setWatermarkText(e.target.value)}
+                                            placeholder="Smart Star Competition"
+                                        />
+                                    </div>
+                                )}
                             </div>
 
                             {/* Show current images when editing - allow removal */}
