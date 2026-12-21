@@ -520,3 +520,21 @@
     color: #94a3b8;
     gap: 8px;
 }
+
+.protectedMedia {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-user-drag: none;
+    pointer-events: none;
+}
+
+.imageShield {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}

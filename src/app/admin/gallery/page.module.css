@@ -120,6 +120,62 @@
     cursor: pointer;
 }
 
+.watermarkOptions {
+    margin-top: 1.25rem;
+    padding: 1rem 1.25rem;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.checkboxLabel {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1B2A4A;
+    cursor: pointer;
+}
+
+.checkboxLabel input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: #1B2A4A;
+    cursor: pointer;
+}
+
+.watermarkHint {
+    margin-top: 0.4rem;
+    font-size: 0.8rem;
+    color: #64748b;
+    line-height: 1.4;
+}
+
+.watermarkTextRow {
+    margin-top: 0.85rem;
+    max-width: 360px;
+}
+
+.watermarkTextRow label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #64748b;
+    margin-bottom: 0.35rem;
+    text-transform: uppercase;
+}
+
+.watermarkTextRow input {
+    width: 100%;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    outline: none;
+    background: white;
+}
+
 .galleryGrid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
