@@ -52,6 +52,18 @@ function getAuthHeaders() {
     };
 }
 
+function handleUnauthorized(response: Response): boolean {
+    if (response.status === 401 && typeof window !== 'undefined') {
+        localStorage.removeItem('admin_token');
+        localStorage.removeItem('admin_user');
+        if (window.location.pathname !== '/admin/login') {
+            window.location.href = '/admin/login';
+        }
+        return true;
+    }
+    return false;
+}
+
 /* ── Public API ── */
 
 export async function login(username: string, password: string): Promise<{ access_token: string; user: User }> {
@@ -122,6 +134,7 @@ export async function fetchAllApplications(): Promise<Application[]> {
         headers: getAuthHeaders(),
         cache: 'no-store',
     });
+    if (handleUnauthorized(response)) return [];
     if (!response.ok) return [];
     return response.json();
 }
@@ -131,6 +144,7 @@ export async function deleteApplication(id: string): Promise<void> {
         method: 'DELETE',
         headers: getAuthHeaders(),
     });
+    if (handleUnauthorized(response)) return;
     if (!response.ok) throw new Error('Failed to delete application');
 }
 
@@ -139,6 +153,7 @@ export async function fetchAllAnnouncements(): Promise<Announcement[]> {
         headers: getAuthHeaders(),
         cache: 'no-store',
     });
+    if (handleUnauthorized(response)) return [];
     if (!response.ok) return [];
     return response.json();
 }
@@ -149,6 +164,7 @@ export async function createAnnouncement(message: string): Promise<Announcement>
         headers: getAuthHeaders(),
         body: JSON.stringify({ message }),
     });
+    if (handleUnauthorized(response)) throw new Error('Session expired');
     if (!response.ok) throw new Error('Failed to create announcement');
     return response.json();
 }
@@ -159,6 +175,7 @@ export async function updateAnnouncement(id: string, message: string): Promise<A
         headers: getAuthHeaders(),
         body: JSON.stringify({ message }),
     });
+    if (handleUnauthorized(res)) throw new Error('Session expired');
     if (!res.ok) throw new Error('Update failed');
     return res.json();
 }
@@ -168,6 +185,7 @@ export async function toggleAnnouncement(id: string): Promise<Announcement> {
         method: 'PATCH',
         headers: getAuthHeaders(),
     });
+    if (handleUnauthorized(response)) throw new Error('Session expired');
     if (!response.ok) throw new Error('Failed to toggle announcement');
     return response.json();
 }
@@ -177,6 +195,7 @@ export async function deleteAnnouncement(id: string): Promise<void> {
         method: 'DELETE',
         headers: getAuthHeaders(),
     });
+    if (handleUnauthorized(response)) return;
     if (!response.ok) throw new Error('Failed to delete announcement');
 }
 
@@ -191,6 +210,7 @@ export async function createGalleryItem(formData: FormData): Promise<GalleryItem
         },
         body: formData,
     });
+    if (handleUnauthorized(response)) throw new Error('Session expired');
     if (!response.ok) throw new Error('Failed to upload image(s)');
     return response.json();
 }
@@ -204,6 +224,7 @@ export async function updateGalleryItem(id: string, formData: FormData): Promise
         },
         body: formData,
     });
+    if (handleUnauthorized(res)) throw new Error('Session expired');
     if (!res.ok) throw new Error('Update failed');
     return res.json();
 }
@@ -213,6 +234,7 @@ export async function deleteGalleryItem(id: string): Promise<void> {
         method: 'DELETE',
         headers: getAuthHeaders(),
     });
+    if (handleUnauthorized(response)) return;
     if (!response.ok) throw new Error('Failed to delete image');
 }
 
@@ -234,6 +256,7 @@ export async function fetchAllUsers(): Promise<User[]> {
         headers: getAuthHeaders(),
         cache: 'no-store',
     });
+    if (handleUnauthorized(response)) return [];
     if (!response.ok) return [];
     return response.json();
 }
@@ -244,6 +267,7 @@ export async function createUser(username: string, password: string): Promise<Us
         headers: getAuthHeaders(),
         body: JSON.stringify({ username, password }),
     });
+    if (handleUnauthorized(response)) throw new Error('Session expired');
     if (!response.ok) throw new Error('Failed to create user');
     return response.json();
 }
@@ -253,5 +277,6 @@ export async function deleteUser(id: string): Promise<void> {
         method: 'DELETE',
         headers: getAuthHeaders(),
     });
+    if (handleUnauthorized(response)) return;
     if (!response.ok) throw new Error('Failed to delete user');
 }
